@@ -1,0 +1,16 @@
+# Dependências diretas usadas por api.py, agente_orquestrador.py, mcp_documentacao.py,
+# verificacao_conformidade_tese.py e relatorio_conformidade.py. Versões fixas nas
+# que já estão validadas no ambiente de desenvolvimento — subimos deliberadamente
+# quando necessário, não automaticamente no build da imagem.
+fastapi==0.139.2
+uvicorn[standard]==0.50.2
+fastmcp==3.4.3
+langchain-anthropic==1.4.8
+langchain-core==1.4.8
+pydantic==2.13.4
+python-dotenv==1.2.2
+
+# `uv` é necessário em runtime (não só build) — os servidores MCP (postgres-mcp,
+# mcp-atlassian, awslabs.aws-dataprocessing-mcp-server) são disparados via
+# `uv run ...` a cada chamada (ver .mcp.json), não importados como biblioteca Python.
+uv==0.11.24
